@@ -407,3 +407,9 @@ footer .disclaimer{font-size:13.5px;color:#8A7F71}
 .hero-buy{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:20px 0 4px}
 .hero-buy s{opacity:.65;font-weight:400}
 .echo{padding:38px 0}
+
+/* Spanish discoverability (added Nov 29, 2026 — Douglas's ruling) */
+.es-banner{background:var(--sage-deep);color:#EDF2E6;text-align:center;padding:12px 16px;font-size:17px}
+.es-banner a.btn{min-height:44px;padding:8px 20px;font-size:16px;margin-left:12px}
+.lang-link{position:absolute;top:14px;right:22px;z-index:5;font-weight:bold;color:var(--sage-deep);
+  background:rgba(255,253,248,.9);border:1px solid var(--rule);border-radius:999px;padding:7px 16px;text-decoration:none}
