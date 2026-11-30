@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cherishwyn — la carpeta de cuidado — Cuéntanos sobre tu ser querido</title>
+<style>
+  :root{
+    --sage:#4E6B4F; --sage-dark:#3D5540; --sage-light:#E7EDE1;
+    --cream:#FFF9F0; --band:#F7ECD7; --bronze:#8A5A2B; --ink:#2E2A26;
+    --gray:#6B6259; --rule:#D8C9A8; --red:#8E2F22;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+  header.top{text-align:center;padding:18px 0 6px}
+  header.top h1{color:var(--sage);font-size:30px;margin:0 0 4px}
+  header.top p{color:var(--gray);margin:0;font-size:16px}
+  .progress{margin:18px 0 4px;background:#EFE6D2;border-radius:999px;height:14px;
+            box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
+  .progress > div{height:100%;border-radius:999px;width:0%;
+    background:linear-gradient(180deg,#6E8B6F,var(--sage));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5);transition:width .25s}
+  .progress-label{font-size:15px;color:var(--gray);text-align:center;margin:6px 0 14px}
+  .card{background:#fff;border:1px solid var(--rule);border-radius:14px;
+        box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(138,90,43,.10),
+                   0 3px 10px rgba(46,42,38,.10);padding:26px 22px}
+  .calm{font-size:15px;color:var(--sage-dark);text-align:center;margin:2px 0 10px}
+  .pace{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:16px}
+  .pace select{width:auto;min-height:48px;font-size:16px;padding:8px 10px}
+  .btn.ghost{background:linear-gradient(180deg,#FFFDF8,var(--sage-light));color:var(--sage-dark);
+    border-color:var(--sage);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(46,42,38,.18)}
+  .btn.quiet-danger{background:none;border-color:var(--rule);color:var(--gray);
+    box-shadow:none;font-size:15px;min-height:44px;padding:6px 14px}
+  .comeback{background:var(--sage-light);border:1px solid var(--sage);border-radius:12px;
+    padding:16px 18px;margin-top:16px}
+  .comeback textarea,.comeback input[type=text]{background:#FFFDF8}
+  .comeback code{word-break:break-all;font-size:13px}
+  .part{color:var(--bronze);font-weight:bold;font-size:15px;letter-spacing:.04em;
+        text-transform:uppercase;margin:0 0 6px}
+  h2.q{font-size:24px;line-height:1.3;margin:0 0 10px;color:var(--ink)}
+  .help{background:var(--sage-light);border-left:5px solid var(--sage);
+        padding:12px 14px;border-radius:0 10px 10px 0;font-size:17px;margin:0 0 18px}
+  label.flabel{display:block;font-weight:bold;font-size:16px;margin:14px 0 6px;color:var(--sage-dark)}
+  input[type=text],input[type=tel],textarea,select{
+    width:100%;font:inherit;font-size:18px;padding:13px 14px;min-height:52px;
+    border:2px solid var(--rule);border-radius:10px;background:#FFFDF8;color:var(--ink)}
+  textarea{min-height:120px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:3px solid var(--bronze);outline-offset:1px;border-color:var(--bronze)}
+  .btn{appearance:none;border:1px solid var(--sage-dark);cursor:pointer;font:inherit;
+    font-weight:bold;font-size:19px;color:#fff;min-height:56px;padding:12px 26px;
+    border-radius:12px;background:linear-gradient(180deg,#6E8B6F,var(--sage) 55%,var(--sage-dark));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 6px rgba(46,42,38,.30);
+    transition:transform .12s,box-shadow .12s}
+  .btn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 2px rgba(46,42,38,.30)}
+  .btn:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+  .btn.secondary{background:linear-gradient(180deg,#FFFDF8,var(--band));color:var(--sage-dark);
+    border-color:var(--bronze)}
+  .btn.small{min-height:48px;font-size:16px;padding:8px 18px}
+  .btn.danger{background:linear-gradient(180deg,#A8493B,var(--red));border-color:#6E2115}
+  .nav{display:flex;gap:12px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}
+  .saved{font-size:14px;color:var(--gray);text-align:center;margin-top:12px;min-height:20px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+  .chip{cursor:pointer;font:inherit;font-size:17px;min-height:52px;padding:10px 18px;
+    border-radius:999px;border:2px solid var(--sage);color:var(--sage-dark);
+    background:linear-gradient(180deg,#FFFDF8,var(--sage-light));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(46,42,38,.18);
+    transition:transform .12s,box-shadow .12s}
+  .chip:active{transform:translateY(1px)}
+  .chip:focus-visible{outline:3px solid var(--bronze);outline-offset:2px}
+  .chip[aria-pressed="true"]{background:linear-gradient(180deg,#6E8B6F,var(--sage));
+    color:#fff;box-shadow:inset 0 2px 5px rgba(0,0,0,.30)}
+  .entry{border:1px solid var(--rule);border-radius:12px;padding:6px 16px 16px;margin:0 0 16px;background:#FFFDF8}
+  .entry-head{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+  .entry-head b{color:var(--bronze)}
+  .checkrow{display:flex;gap:12px;align-items:flex-start;padding:12px 10px;border-bottom:1px solid var(--rule);
+    cursor:pointer;min-height:52px}
+  .checkrow input{width:26px;height:26px;margin-top:2px;flex:none;accent-color:var(--sage)}
+  .checkrow span{font-size:18px}
+  .note{font-size:15px;color:var(--gray)}
+  .warn{background:#FBF3DC;border:1px solid var(--bronze);border-radius:10px;padding:12px 14px;font-size:16px}
+  .reqwarn{color:var(--red);font-weight:bold;margin:14px 0 0}
+  .big-actions{display:grid;gap:14px;margin-top:18px}
+  a.btnlink{display:inline-block;text-decoration:none;text-align:center}
+  .resume{background:var(--band);border:1px solid var(--bronze);border-radius:12px;
+    padding:14px 16px;margin:0 0 16px;font-size:17px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Cherishwyn</h1>
+    <p>la carpeta de cuidado — porque tu ser querido importa</p>
+    <p>Responde algunas preguntas. Nosotros escribimos la carpeta por ti.</p>
+    <p style="margin-top:8px"><a href="../" style="color:var(--sage-dark);font-weight:bold">English</a></p>
+  </header>
+
+  <div id="resume" class="resume hidden">
+    <b>Qué bueno verte de nuevo.</b> Tus respuestas están guardadas en este aparato, justo donde las dejaste.
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn small" id="resume-go">Seguir donde me quedé</button>
+      <button class="btn small secondary" id="resume-fresh">Empezar de nuevo</button>
+    </div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+  <div class="progress-label" id="bar-label"></div>
+  <p class="calm">Tus respuestas se guardan mientras escribes — puedes cerrar esto y volver cuando quieras.</p>
+
+  <main class="card" id="card"></main>
+  <div class="saved" id="saved"></div>
+
+  <div class="pace" id="pace">
+    <label for="jump" class="note">Volver a una parte:</label>
+    <select id="jump" aria-label="Volver a una parte"></select>
+    <button class="btn small ghost" id="comeback-open">Envíame un enlace para volver</button>
+    <button class="btn small quiet-danger" id="startover">Empezar de nuevo</button>
+  </div>
+
+  <div class="comeback hidden" id="comeback">
+    <p style="margin-top:0"><b>Un enlace que te trae de vuelta a tus respuestas.</b></p>
+    <p>Tus respuestas viven en este aparato, en este navegador. Un enlace para volver lleva una copia de
+    todo lo que has escrito hasta ahora. Abre el enlace — en este aparato — y cada respuesta
+    regresa, justo donde te quedaste.</p>
+    <label class="flabel" for="cb-email">Tu correo electrónico (para que tu lugar se guarde con tus respuestas)</label>
+    <input type="text" id="cb-email" inputmode="email" autocomplete="email" placeholder="tu@ejemplo.com">
+    <p class="note"><b>Nota honesta:</b> esta página no puede enviar correos por sí sola. En la tienda terminada,
+    te enviamos este enlace por correo. En esta página hoy, por favor copia el enlace o el código de abajo y guárdalo
+    en un lugar seguro — una nota en tu teléfono funciona. Trátalo como una llave: cualquiera que lo tenga puede
+    abrir tus respuestas.</p>
+    <div class="big-actions"><button class="btn" id="cb-make">Hacer mi enlace para volver</button></div>
+    <div id="cb-out" class="hidden">
+      <label class="flabel" for="cb-link">Tu enlace para volver</label>
+      <input type="text" id="cb-link" readonly>
+      <label class="flabel" for="cb-code">Tu código para volver (lo mismo, para copiar)</label>
+      <textarea id="cb-code" rows="4" readonly></textarea>
+      <div style="margin-top:10px"><button class="btn small secondary" id="cb-copy">Copiar el enlace</button></div>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--sage);margin:20px 0">
+    <p><b>¿Vuelves con un código?</b> Pega tu enlace o tu código aquí:</p>
+    <textarea id="cb-paste" rows="3" placeholder="Pega tu enlace o tu código para volver"></textarea>
+    <div style="margin-top:10px"><button class="btn small" id="cb-restore">Traer de vuelta mis respuestas</button></div>
+    <p class="note" id="cb-msg"></p>
+  </div>
+</div>
+
+<script src="intake.js"></script>
+<script>
+(function(){
+  "use strict";
+  var I = window.INTAKE;
+  var LS_KEY = "ccb-intake-es-v1";
+  var card = document.getElementById("card");
+  var bar = document.getElementById("bar");
+  var barLabel = document.getElementById("bar-label");
+  var savedEl = document.getElementById("saved");
+
+  var state = load() || { raw: I.defaultRaw(), idx: 0, screen: "welcome" };
+
+  function load(){
+    try { var s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : null; } catch(e){ return null; }
+  }
+  function save(){
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){}
+    savedEl.textContent = "Tus respuestas se guardan mientras escribes — puedes cerrar esto y volver cuando quieras.";
+  }
+  function wipeAll(){
+    if (!confirm("¿Empezar de nuevo? Esto borra cada respuesta. ¿Estás seguro?")) return false;
+    try { localStorage.removeItem(LS_KEY); } catch(e){}
+    state = { raw: I.defaultRaw(), idx: 0, screen: "welcome", email: "" };
+    document.getElementById("resume").classList.add("hidden");
+    renderWelcome();
+    return true;
+  }
+  function refreshJump(){
+    var jump = document.getElementById("jump");
+    var vis = visibleQuestions();
+    var cur = jump.value;
+    jump.innerHTML = "";
+    I.PARTS.forEach(function(name, p){
+      var first = -1;
+      vis.forEach(function(q, i){ if (q.part === p && first < 0) first = i; });
+      if (first < 0) return;
+      var o = document.createElement("option");
+      o.value = first; o.textContent = "Parte " + (p + 1) + " — " + name;
+      jump.appendChild(o);
+    });
+    var q = vis[state.idx];
+    if (q) {
+      var mine = -1;
+      vis.forEach(function(v, i){ if (v.part === q.part && mine < 0) mine = i; });
+      jump.value = mine;
+    } else if (cur) jump.value = cur;
+  }
+  function visibleQuestions(){
+    return I.QUESTIONS.filter(function(q){ return !q.petOnly || state.raw.has_pet; });
+  }
+  function esc(s){ return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  // ---------------------------------------------------------- renderers
+  function fieldInput(qid, field, value){
+    var id = "f-" + qid + "-" + field.key;
+    var attrs = field.last4 ? ' inputmode="numeric" autocomplete="off" maxlength="4" data-last4="1"' : "";
+    return '<label class="flabel" for="' + id + '">' + esc(field.label) + "</label>" +
+      '<input type="text" id="' + id + '" data-q="' + qid + '" data-field="' + field.key + '"' +
+      attrs + ' value="' + esc(value || "") + '">';
+  }
+
+  function renderQuestion(q){
+    var html = '<p class="part">Parte ' + (q.part + 1) + " de " + I.PARTS.length + " — " + esc(I.PARTS[q.part]) + "</p>";
+    html += '<h2 class="q">' + esc(q.q) + "</h2>";
+    html += '<p class="help">' + esc(q.help) + "</p>";
+    html += '<p id="reqwarn" class="reqwarn hidden"></p>';
+    var v = state.raw[q.id];
+
+    if (q.type === "text") {
+      html += '<input type="text" id="in" data-q="' + q.id + '" value="' + esc(v || "") + '">';
+    } else if (q.type === "textarea") {
+      html += '<textarea id="in" data-q="' + q.id + '" rows="6">' + esc(v || "") + "</textarea>";
+    } else if (q.type === "choice-single") {
+      html += '<div class="chips" role="group">';
+      q.options.forEach(function(o){
+        html += '<button class="chip" data-choice="' + esc(o) + '" aria-pressed="' + (v === o) + '">' + esc(o) + "</button>";
+      });
+      html += "</div>";
+    } else if (q.type === "gate") {
+      html += '<div class="chips" role="group">' +
+        '<button class="chip" data-gate="yes" aria-pressed="' + (state.raw.has_pet === true) + '">Sí, hay una mascota</button>' +
+        '<button class="chip" data-gate="no" aria-pressed="' + (state.raw.has_pet === false) + '">No hay mascota</button></div>';
+    } else if (q.type === "fields") {
+      var fv = v || {};
+      q.fields.forEach(function(f){ html += fieldInput(q.id, f, fv[f.key]); });
+      if (q.fields.some(function(f){ return f.last4; }))
+        html += '<p class="note">Solo los últimos 4 dígitos — la casilla no acepta más. El número completo nunca va en la carpeta.</p>';
+    } else if (q.type === "list-text") {
+      var items = Array.isArray(v) ? v : [];
+      html += '<div id="rows">';
+      items.forEach(function(t, i){
+        html += '<div class="entry"><div class="entry-head"><b>Artículo ' + (i + 1) + '</b>' +
+          '<button class="btn small danger" data-del="' + i + '">Quitar</button></div>' +
+          '<input type="text" data-row="' + i + '" value="' + esc(t) + '"></div>';
+      });
+      html += "</div>" + '<button class="btn small secondary" id="add">+ Agregar otro</button>';
+    } else if (q.type === "list-obj" || q.type === "med-list") {
+      var fields = q.type === "med-list" ? I.MED_FIELDS : q.fields;
+      var rows = Array.isArray(v) ? v : [];
+      html += '<div id="rows">';
+      rows.forEach(function(e, i){
+        html += '<div class="entry"><div class="entry-head"><b>Entrada ' + (i + 1) + '</b>' +
+          '<button class="btn small danger" data-del="' + i + '">Quitar</button></div>';
+        fields.forEach(function(f){ html += fieldInput(q.id + "-" + i, f, e[f.key]); });
+        html += "</div>";
+      });
+      html += "</div>" + '<button class="btn small secondary" id="add">+ Agregar otra</button>';
+      if (fields.some(function(f){ return f.last4; }))
+        html += '<p class="note">Solo los últimos 4 dígitos — la casilla no acepta más. El número completo nunca va en la carpeta.</p>';
+    } else if (q.type === "checklist") {
+      var cur = Array.isArray(v) ? v : [];
+      var pool = I.PRELOADS[q.preload].concat(cur.filter(function(t){ return I.PRELOADS[q.preload].indexOf(t) < 0; }));
+      html += '<div id="checks">';
+      pool.forEach(function(t){
+        html += '<label class="checkrow"><input type="checkbox" data-check="' + esc(t) + '"' +
+          (cur.indexOf(t) >= 0 ? " checked" : "") + "><span>" + esc(t) + "</span></label>";
+      });
+      html += "</div>" +
+        '<label class="flabel" for="custom">Agrega tu propio artículo</label>' +
+        '<input type="text" id="custom" placeholder="Escríbelo y después toca Agregar">' +
+        '<div style="margin-top:10px"><button class="btn small secondary" id="addcustom">Agregar</button></div>';
+    } else if (q.type === "choice-detail") {
+      var cv = v || { choices: [], detail: "" };
+      html += '<div class="chips" role="group">';
+      q.choices.forEach(function(c){
+        html += '<button class="chip" data-chip="' + esc(c) + '" aria-pressed="' + (cv.choices.indexOf(c) >= 0) + '">' + esc(c) + "</button>";
+      });
+      html += "</div>" +
+        '<label class="flabel" for="detail">¿Algo más? Dónde están las cosas, qué falta, qué es difícil:</label>' +
+        '<textarea id="detail" rows="4">' + esc(cv.detail || "") + "</textarea>";
+    }
+
+    html += '<div class="nav">' +
+      '<button class="btn secondary" id="back"' + (state.idx === 0 ? " disabled style=\"opacity:.45\"" : "") + ">← Atrás</button>" +
+      '<button class="btn" id="next">' + (state.idx >= visibleQuestions().length - 1 ? "Terminar →" : "Continuar →") + "</button></div>";
+    card.innerHTML = html;
+    wire(q);
+    var vis = visibleQuestions();
+    var pos = vis.indexOf(q);
+    bar.style.width = Math.round(((pos + 1) / vis.length) * 100) + "%";
+    barLabel.textContent = "Parte " + (q.part + 1) + " de " + I.PARTS.length + " — tómate tu tiempo" +
+      " · Pregunta " + (pos + 1) + " de " + vis.length;
+    refreshJump();
+    window.scrollTo(0, 0);
+  }
+
+  function wire(q){
+    var raw = state.raw;
+    function setVal(val){ raw[q.id] = val; save(); }
+
+    var single = document.getElementById("in");
+    if (single) single.addEventListener("input", function(){ setVal(single.value); });
+
+    card.querySelectorAll("[data-choice]").forEach(function(b){
+      b.addEventListener("click", function(){ setVal(b.getAttribute("data-choice")); renderQuestion(q); });
+    });
+    card.querySelectorAll("[data-gate]").forEach(function(b){
+      b.addEventListener("click", function(){
+        raw.has_pet = b.getAttribute("data-gate") === "yes"; save(); renderQuestion(q);
+      });
+    });
+    card.querySelectorAll("input[data-field]").forEach(function(inp){
+      inp.addEventListener("input", function(){
+        if (inp.hasAttribute("data-last4"))
+          inp.value = inp.value.replace(/\D/g, "").slice(-4);
+        var key = inp.getAttribute("data-q"), field = inp.getAttribute("data-field");
+        if (key === q.id) {                       // fields type
+          var o = raw[q.id] || {}; o[field] = inp.value; raw[q.id] = o;
+        } else {                                  // list-obj / med-list row
+          var rowIdx = parseInt(key.split("-").pop(), 10);
+          var list = Array.isArray(raw[q.id]) ? raw[q.id] : [];
+          var e = list[rowIdx] || {}; e[field] = inp.value; list[rowIdx] = e; raw[q.id] = list;
+        }
+        save();
+      });
+    });
+    card.querySelectorAll("input[data-row]").forEach(function(inp){
+      inp.addEventListener("input", function(){
+        var list = Array.isArray(raw[q.id]) ? raw[q.id] : [];
+        list[parseInt(inp.getAttribute("data-row"), 10)] = inp.value; raw[q.id] = list; save();
+      });
+    });
+    var add = document.getElementById("add");
+    if (add) add.addEventListener("click", function(){
+      var list = Array.isArray(raw[q.id]) ? raw[q.id] : [];
+      list.push(q.type === "list-text" ? "" : {}); raw[q.id] = list; save(); renderQuestion(q);
+    });
+    card.querySelectorAll("[data-del]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var list = Array.isArray(raw[q.id]) ? raw[q.id] : [];
+        list.splice(parseInt(b.getAttribute("data-del"), 10), 1); raw[q.id] = list; save(); renderQuestion(q);
+      });
+    });
+    card.querySelectorAll("input[data-check]").forEach(function(cb){
+      cb.addEventListener("change", function(){
+        var t = cb.getAttribute("data-check");
+        var list = Array.isArray(raw[q.id]) ? raw[q.id].slice() : [];
+        if (cb.checked && list.indexOf(t) < 0) list.push(t);
+        if (!cb.checked) list = list.filter(function(x){ return x !== t; });
+        raw[q.id] = list; save();
+      });
+    });
+    var addCustom = document.getElementById("addcustom");
+    if (addCustom) addCustom.addEventListener("click", function(){
+      var inp = document.getElementById("custom");
+      var t = inp.value.trim(); if (!t) return;
+      var list = Array.isArray(raw[q.id]) ? raw[q.id].slice() : [];
+      if (list.indexOf(t) < 0) list.push(t);
+      raw[q.id] = list; save(); renderQuestion(q);
+    });
+    card.querySelectorAll("[data-chip]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var cur = raw[q.id] || { choices: [], detail: "" };
+        var c = b.getAttribute("data-chip");
+        var i = cur.choices.indexOf(c);
+        if (i >= 0) cur.choices.splice(i, 1); else cur.choices.push(c);
+        raw[q.id] = cur; save(); renderQuestion(q);
+      });
+    });
+    var detail = document.getElementById("detail");
+    if (detail) detail.addEventListener("input", function(){
+      var cur = raw[q.id] || { choices: [], detail: "" };
+      cur.detail = detail.value; raw[q.id] = cur; save();
+    });
+
+    document.getElementById("back").addEventListener("click", function(){
+      if (state.idx > 0) { state.idx--; save(); renderQuestion(visibleQuestions()[state.idx]); }
+    });
+    document.getElementById("next").addEventListener("click", function(){
+      if (q.required && !String(state.raw[q.id] || "").trim()) {
+        var w = document.getElementById("reqwarn");
+        w.textContent = "Necesitamos esto antes de poder seguir — tu carpeta no se puede hacer sin esto. Escribe tu número de orden de Etsy, o el correo electrónico de tu recibo de pago.";
+        w.classList.remove("hidden");
+        var inp = document.getElementById("in");
+        if (inp) inp.focus();
+        return;
+      }
+      var vis = visibleQuestions();
+      if (state.idx >= vis.length - 1) { state.screen = "finish"; save(); renderFinish(); }
+      else { state.idx++; save(); renderQuestion(vis[state.idx]); }
+    });
+  }
+
+  // ---------------------------------------------------------- screens
+  function renderWelcome(){
+    bar.style.width = "0%"; barLabel.textContent = "";
+    card.innerHTML =
+      '<p class="part">Antes de empezar</p>' +
+      "<h2 class=\"q\">Esto toma unos 30 a 45 minutos. No tienes que terminarlo de una sola vez.</h2>" +
+      "<p>Responde una pregunta a la vez. Cada pregunta te dice exactamente qué escribir y por qué la hacemos. " +
+      "No hay respuestas incorrectas — tú eres la persona que más sabe en el mundo sobre tu ser querido.</p>" +
+      "<p><b>Ten una cosa a la mano antes de empezar:</b> tu número de orden. Si compraste en Etsy, está " +
+      "en tu confirmación de orden de Etsy. Si compraste en nuestro sitio web, ten el correo electrónico de tu " +
+      "recibo de pago. La primera pregunta te lo pide — hacemos una carpeta por cada orden, y así " +
+      "sabemos que las respuestas de verdad son tuyas.</p>" +
+      "<p><b>Tus respuestas se guardan en este aparato mientras avanzas.</b> Cierra la página, vuelve mañana, " +
+      "sigue donde te quedaste. Nada sale de este aparato hasta que tú decidas enviarlo al final.</p>" +
+      "<p>También puedes tocar <b>“Envíame un enlace para volver”</b> abajo, cuando quieras, para hacer un enlace " +
+      "y un código para volver que guardan todas tus respuestas — y volver a cualquier parte, cuando quieras, con la lista de partes de abajo.</p>" +
+      '<p class="warn"><b>Una regla te protege:</b> solo pedimos los <b>últimos 4 dígitos</b> de cualquier ' +
+      "número de seguro o de cuenta. Nunca escribas un número completo en ninguna parte de este formulario.</p>" +
+      '<div class="big-actions"><button class="btn" id="start">Empezar las preguntas →</button></div>';
+    document.getElementById("start").addEventListener("click", function(){
+      state.screen = "questions"; save(); renderQuestion(visibleQuestions()[state.idx]);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function renderFinish(){
+    bar.style.width = "100%"; barLabel.textContent = "Listo";
+    if (!String(state.raw.order_proof || "").trim()) {
+      card.innerHTML =
+        '<p class="part">Terminado — casi</p>' +
+        "<h2 class=\"q\">Falta una cosa: tu número de orden.</h2>" +
+        '<p class="help">Hacemos una carpeta por cada orden, así que tus respuestas solo se pueden enviar con el número de orden de tu confirmación de orden de Etsy — o el correo electrónico de tu recibo de pago. Es la primera pregunta.</p>' +
+        '<div class="big-actions"><button class="btn" id="gotoorder">Ir a la primera pregunta</button></div>';
+      document.getElementById("gotoorder").addEventListener("click", function(){
+        state.screen = "questions"; state.idx = 0; save();
+        renderQuestion(visibleQuestions()[0]);
+      });
+      window.scrollTo(0, 0);
+      return;
+    }
+    var answers = I.assembleAnswers(state.raw);
+    var json = JSON.stringify(answers, null, 2);
+    var name = (answers.loved_one.called_name || answers.loved_one.full_name || "tu ser querido");
+    var mailSubject = encodeURIComponent("Respuestas del cuestionario de Cherishwyn (ESPAÑOL) — " + name);
+    var mailBody = encodeURIComponent(json);
+    var tooLong = mailBody.length > 60000;
+    card.innerHTML =
+      '<p class="part">Terminado</p>' +
+      "<h2 class=\"q\">Eso es todo. Gracias.</h2>" +
+      "<p>Tus respuestas están completas. Envíanoslas y hacemos la carpeta — escrita, " +
+      "organizada, lista para imprimir — y te la enviamos por correo en 24 a 48 horas.</p>" +
+      "<p><b>Paso 1:</b> toca el botón de abajo para descargar tus respuestas como un archivo.</p>" +
+      '<div class="big-actions"><button class="btn" id="dl">Descargar mis respuestas</button></div>' +
+      "<p style=\"margin-top:22px\"><b>Paso 2:</b> envía ese archivo por correo a la dirección que aparece en tu " +
+      "confirmación de orden — o toca abajo para abrir un correo con tus respuestas ya adentro.</p>" +
+      '<div class="big-actions"><a class="btn btnlink" id="maillink" href="mailto:?subject=' + mailSubject +
+        "&body=" + (tooLong ? "" : mailBody) + '">Enviar mis respuestas por correo</a></div>' +
+      (tooLong ? '<p class="note">Tus respuestas son largas, así que el correo se abre vacío — por favor adjunta el archivo que descargaste en el Paso 1.</p>' : "") +
+      '<div style="margin-top:26px"><label class="flabel" for="bk-email">Opcional: un correo de respaldo para tu carpeta terminada</label>' +
+      '<input type="text" id="bk-email" inputmode="email" autocomplete="email" placeholder="tu@ejemplo.com">' +
+      '<p class="note">Enviamos tu carpeta terminada al correo desde donde nos envíes tus respuestas. ' +
+      'Si pones una segunda dirección aquí — tu otro correo, o un familiar en quien confías — la enviamos ahí también, ' +
+      'para que tu carpeta viva en dos lugares.</p></div>' +
+      '<p class="note" style="margin-top:22px"><b>Guarda ese archivo de respuestas en un lugar seguro.</b> ' +
+      'Nosotros no guardamos nada de tu información. Cuando tu carpeta se genera y se te envía, ' +
+      'toda tu información se borra de nuestro lado. Si pierdes el archivo de tu carpeta y tu archivo de respuestas, ' +
+      'tendrías que ordenar una carpeta nueva — por eso vale la pena llenar el correo de respaldo de arriba.</p>' +
+      '<p class="note" style="margin-top:22px">¿Quieres cambiar algo? <a href="#" id="backin">Volver a las preguntas</a>. ' +
+      '¿Vas a empezar una carpeta completamente nueva? <a href="#" id="wipe">Borrar todo y empezar de nuevo</a>.</p>';
+    var jsonNow = json;
+    function refreshDelivery(){
+      var a2 = I.assembleAnswers(state.raw);
+      var bk = document.getElementById("bk-email").value.trim();
+      if (bk) a2.delivery_backup_email = bk;
+      jsonNow = JSON.stringify(a2, null, 2);
+      var b2 = encodeURIComponent(jsonNow);
+      document.getElementById("maillink").href = "mailto:?subject=" + mailSubject +
+        "&body=" + (b2.length > 60000 ? "" : b2);
+    }
+    document.getElementById("bk-email").addEventListener("input", refreshDelivery);
+    document.getElementById("dl").addEventListener("click", function(){
+      var blob = new Blob([jsonNow], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "respuestas-cherishwyn.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    });
+    document.getElementById("backin").addEventListener("click", function(e){
+      e.preventDefault(); state.screen = "questions";
+      state.idx = visibleQuestions().length - 1; save(); renderQuestion(visibleQuestions()[state.idx]);
+    });
+    document.getElementById("wipe").addEventListener("click", function(e){
+      e.preventDefault(); wipeAll();
+    });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------------------------------------------------------- boot
+  var resumeEl = document.getElementById("resume");
+  var hadProgress = state.idx > 0 || Object.keys(state.raw).length > 2;
+  if (hadProgress && state.screen !== "finish") resumeEl.classList.remove("hidden");
+  document.getElementById("resume-go").addEventListener("click", function(){
+    resumeEl.classList.add("hidden"); state.screen = "questions"; save();
+    renderQuestion(visibleQuestions()[state.idx]);
+  });
+  document.getElementById("resume-fresh").addEventListener("click", function(){ wipeAll(); });
+
+  // ------------------------------------------------ save-and-resume controls
+  document.getElementById("startover").addEventListener("click", function(){ wipeAll(); });
+  document.getElementById("jump").addEventListener("change", function(){
+    var target = parseInt(this.value, 10);
+    if (isNaN(target)) return;
+    state.idx = target; state.screen = "questions"; save();
+    renderQuestion(visibleQuestions()[state.idx]);
+  });
+  var cbPanel = document.getElementById("comeback");
+  document.getElementById("comeback-open").addEventListener("click", function(){
+    cbPanel.classList.toggle("hidden");
+    var em = document.getElementById("cb-email");
+    if (state.email && !em.value) em.value = state.email;
+  });
+  document.getElementById("cb-make").addEventListener("click", function(){
+    state.email = document.getElementById("cb-email").value.trim(); save();
+    var code = I.RESUME.encode(state);
+    var link = location.href.split("#")[0] + "#r=" + code;
+    document.getElementById("cb-link").value = link;
+    document.getElementById("cb-code").value = code;
+    document.getElementById("cb-out").classList.remove("hidden");
+    document.getElementById("cb-msg").textContent =
+      "Tu enlace y tu código están listos arriba. Copia uno y guárdalo en un lugar seguro.";
+  });
+  document.getElementById("cb-copy").addEventListener("click", function(){
+    var link = document.getElementById("cb-link");
+    link.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(link.value);
+    else document.execCommand("copy");
+    document.getElementById("cb-msg").textContent = "Copiado. Guárdalo en un lugar seguro — es la llave de tus respuestas.";
+  });
+  document.getElementById("cb-restore").addEventListener("click", function(){
+    try {
+      var back = I.RESUME.decode(document.getElementById("cb-paste").value);
+      restoreState(back, "Tus respuestas están de vuelta, justo donde las dejaste.");
+    } catch (err) {
+      document.getElementById("cb-msg").textContent = err.message;
+    }
+  });
+  function restoreState(back, msg){
+    state = { raw: back.raw, idx: back.idx || 0, screen: "questions", email: back.email || state.email || "" };
+    var vis = visibleQuestions();
+    if (state.idx >= vis.length) state.idx = vis.length - 1;
+    if (state.idx < 0) state.idx = 0;
+    save();
+    resumeEl.classList.add("hidden");
+    renderQuestion(vis[state.idx]);
+    savedEl.textContent = msg;
+  }
+
+  // a come-back link (#r=<code>) restores everything on arrival
+  if (location.hash.indexOf("#r=") === 0) {
+    try { restoreState(I.RESUME.decode(location.hash), "Qué bueno verte de nuevo — tus respuestas volvieron contigo."); }
+    catch (err) { /* a bad link never blocks the page; the paste box can retry */ }
+  }
+
+  if (state.screen === "finish") renderFinish();
+  else if (state.screen === "questions") renderQuestion(visibleQuestions()[state.idx]);
+  else renderWelcome();
+})();
+</script>
+</body>
+</html>
+<script data-goatcounter="https://cherishwyn.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
