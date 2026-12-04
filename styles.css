@@ -409,3 +409,7 @@ footer .disclaimer{font-size:13.5px;color:#8A7F71}
 .es-banner a.btn{min-height:44px;padding:8px 20px;font-size:16px;margin-left:12px}
 .lang-link{position:absolute;top:14px;right:22px;z-index:5;font-weight:bold;color:var(--sage-deep);
   background:rgba(255,253,248,.9);border:1px solid var(--rule);border-radius:999px;padding:7px 16px;text-decoration:none}
+
+/* ---- Watch the film ---- */
+.watch{background:var(--cream)}
+.watch-video{display:block;margin:26px auto 0;width:min(340px,86vw);aspect-ratio:9/16;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--rule);background:#1d241c}
