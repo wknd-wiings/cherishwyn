@@ -387,6 +387,35 @@
   </div>
 </section>
 
+<!-- ================= PASS IT ON ================= -->
+<section class="passiton">
+  <div class="wrap">
+    <h2 class="title reveal">Not for you? It may be for someone you love.</h2>
+    <p class="reveal">If Cherishwyn is not something your family needs, it may be exactly
+      what another family is searching for. If you know someone caring for a loved one,
+      please find it in your heart to pass this along. It may reach them right when
+      they need it most.</p>
+    <p class="reveal sharelabel">Copy the link and share it anywhere:</p>
+    <div class="sharerow reveal">
+      <input type="text" id="shareLink" value="https://cherishwyn.com" readonly aria-label="Cherishwyn website link">
+      <button type="button" class="btn" id="copyShareBtn">Copy link</button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var btn=document.getElementById('copyShareBtn'), inp=document.getElementById('shareLink');
+  if(!btn||!inp) return;
+  function done(){ btn.textContent='Copied ✓'; setTimeout(function(){ btn.textContent='Copy link'; },2200); }
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(inp.value).then(done,function(){ inp.select(); document.execCommand('copy'); done(); });
+    } else { inp.select(); document.execCommand('copy'); done(); }
+  });
+  inp.addEventListener('click',function(){ inp.select(); });
+})();
+</script>
+
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">

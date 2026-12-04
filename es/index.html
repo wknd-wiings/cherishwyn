@@ -381,6 +381,35 @@
   </div>
 </section>
 
+<!-- ================= PÁSALO ================= -->
+<section class="passiton">
+  <div class="wrap">
+    <h2 class="title reveal">¿No es para usted? Puede ser para alguien a quien ama.</h2>
+    <p class="reveal">Si Cherishwyn no es algo que su familia necesite, puede ser exactamente
+      lo que otra familia está buscando. Si conoce a alguien que cuida a un ser querido,
+      le pedimos de corazón que le pase este enlace. Puede llegarle justo cuando
+      más lo necesite.</p>
+    <p class="reveal sharelabel">Copie el enlace y compártalo donde quiera:</p>
+    <div class="sharerow reveal">
+      <input type="text" id="shareLink" value="https://cherishwyn.com/es/" readonly aria-label="Enlace del sitio web de Cherishwyn">
+      <button type="button" class="btn" id="copyShareBtn">Copiar enlace</button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var btn=document.getElementById('copyShareBtn'), inp=document.getElementById('shareLink');
+  if(!btn||!inp) return;
+  function done(){ btn.textContent='¡Copiado ✓'; setTimeout(function(){ btn.textContent='Copiar enlace'; },2200); }
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(inp.value).then(done,function(){ inp.select(); document.execCommand('copy'); done(); });
+    } else { inp.select(); document.execCommand('copy'); done(); }
+  });
+  inp.addEventListener('click',function(){ inp.select(); });
+})();
+</script>
+
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="wrap">

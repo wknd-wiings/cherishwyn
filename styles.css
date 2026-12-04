@@ -224,6 +224,16 @@ h2.title{font-size:clamp(28px,4.4vw,40px);text-align:center;margin:0 0 14px;colo
 .closing p{color:#D8E2CE;max-width:560px;margin:0 auto 30px;font-size:18px}
 .closing .btn{border-color:#223528}
 
+/* ---------- Pass it on ---------- */
+.passiton{background:var(--sage-light);text-align:center}
+.passiton p{max-width:620px;margin:0 auto 18px;font-size:18px;color:var(--ink)}
+.passiton .sharelabel{font-weight:bold;margin-bottom:12px}
+.sharerow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:620px;margin:0 auto}
+.sharerow input{flex:1;min-width:240px;font:inherit;font-size:18px;padding:13px 16px;min-height:56px;
+  border:2px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink);text-align:center;
+  box-shadow:inset 0 2px 4px rgba(63,74,58,.08)}
+.sharerow input:focus{outline:3px solid var(--bronze);outline-offset:1px;border-color:var(--bronze)}
+
 /* ---------- Footer ---------- */
 footer{background:var(--cream-2);border-top:1px solid var(--rule);padding:44px 0 52px;text-align:center}
 footer .fbrand{letter-spacing:.18em;color:var(--sage-deep);font-size:19px;margin-bottom:6px;text-indent:.18em}
